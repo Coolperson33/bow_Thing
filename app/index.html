@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>bow_Thing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Teko:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div class="scanlines"></div>
+
+  <header class="topbar panel">
+    <div class="brand">
+      <h1 class="title" data-text="bow_Thing">bow_Thing</h1>
+      <div class="unit-id">MODEL BT-01 &middot; MOTION&rarr;MIDI &middot; <b>v0.1</b></div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-controls">
+        <span class="led" id="led"></span>
+        <span id="status" class="status status--off">DISCONNECTED</span>
+        <button id="btn-connect" class="btn">CONNECT</button>
+        <button id="btn-zero" class="btn btn--accent" disabled>ZERO</button>
+      </div>
+      <div class="header-credit">CREATED BY LEAH RICHERSON</div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- 3D visualizer -->
+    <section class="panel viz-panel">
+      <div class="panel-label">MOTION</div>
+      <canvas id="viz"></canvas>
+      <div class="viz-readout">
+        <span>SPEED</span>
+        <div class="meter"><div id="speed-meter" class="meter-fill"></div></div>
+      </div>
+    </section>
+
+    <!-- Mapping -->
+    <section class="panel map-panel">
+      <div class="panel-label">MAPPING</div>
+      <div class="midi-row">
+        <label for="midi-out">MIDI OUT</label>
+        <select id="midi-out" class="select"><option>— scanning —</option></select>
+        <button id="btn-midi-refresh" class="btn btn--small">↻</button>
+      </div>
+      <div id="map-rows" class="map-rows"><!-- filled by ui.js --></div>
+    </section>
+
+    <!-- Settings -->
+    <section class="panel settings-panel">
+      <div class="panel-label">SETTINGS</div>
+      <div id="settings" class="settings"><!-- filled by ui.js --></div>
+    </section>
+
+    <!-- Presets -->
+    <section class="panel preset-panel">
+      <div class="panel-label">PRESETS</div>
+      <div class="preset-bar">
+        <select id="preset-select" class="select"></select>
+        <button id="btn-preset-save" class="btn btn--small">SAVE</button>
+        <button id="btn-preset-saveas" class="btn btn--small">SAVE AS</button>
+        <button id="btn-preset-delete" class="btn btn--small">DEL</button>
+        <button id="btn-preset-export" class="btn btn--small">EXPORT</button>
+        <button id="btn-preset-import" class="btn btn--small">IMPORT</button>
+        <input id="import-file" type="file" accept="application/json" hidden />
+      </div>
+    </section>
+  </main>
+
+  <footer class="credit">CREATED BY LEAH RICHERSON</footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
