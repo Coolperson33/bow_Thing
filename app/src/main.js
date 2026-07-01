@@ -163,12 +163,15 @@ function tick() {
   // meters + MIDI
   for (const ax of AXES) {
     const raw = out[ax.key];
-    const val = mapAxis(raw, state.mapping[ax.key], ax.bipolar);
+    const cfg = state.mapping[ax.key];
+    const val = mapAxis(raw, cfg, ax.bipolar);
+    // Drive the bar from the actual mapped value, so INVERT (and range/curve)
+    // visibly flips the bar direction — obvious feedback for what invert does.
     if (ui.meters[ax.key]) {
-      const pct = ax.bipolar ? (raw + 1) / 2 * 100 : raw * 100;
+      const pct = val == null ? 0 : (val / 127) * 100;
       ui.meters[ax.key].style.width = Math.max(0, Math.min(100, pct)) + '%';
     }
-    if (val != null) midi.send(state.mapping[ax.key].channel, state.mapping[ax.key].cc, val);
+    if (val != null) midi.send(cfg.channel, cfg.cc, val);
   }
 
   requestAnimationFrame(tick);
